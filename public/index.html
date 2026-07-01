@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ADINPHARMA — Guias naturais de cuidados de saude</title>
+<meta name="description" content="Guias naturais e praticos para a sua saude, entregues na hora apos pagamento por M-Pesa ou e-Mola." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: #F7F5EF;
+  --bg-soft: #EFEBE1;
+  --paper: #FFFFFF;
+  --ink: #1F3A2E;
+  --ink-soft: #4A4A42;
+  --ink-faint: #8A8A7C;
+  --green: #2D6A4F;
+  --green-deep: #1F3A2E;
+  --green-pale: #E3EEE6;
+  --amber: #C08A3E;
+  --amber-pale: #F6E9D4;
+  --red: #A6432E;
+  --red-pale: #F5E4DE;
+  --line: #DEDACD;
+  --shadow: 0 1px 2px rgba(31,58,46,0.04), 0 8px 24px rgba(31,58,46,0.06);
+  --shadow-lift: 0 4px 8px rgba(31,58,46,0.06), 0 16px 40px rgba(31,58,46,0.10);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', 'SF Mono', monospace;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%;}
+button{font-family:inherit;cursor:pointer;}
+a{color:inherit;}
+
+::selection{background:var(--amber-pale);color:var(--ink);}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+
+/* ---------- layout shell ---------- */
+.wrap{max-width:840px; margin:0 auto; padding:0 22px;}
+
+header.site{
+  padding:28px 0 22px;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(ellipse 700px 240px at 15% -40%, var(--green-pale) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 200px at 100% -60%, var(--amber-pale) 0%, transparent 65%),
+    var(--bg);
+}
+.brand{display:flex; align-items:center; gap:12px;}
+.brand-mark{
+  width:38px; height:38px; flex:none;
+}
+.brand-text{display:flex; flex-direction:column; line-height:1.15;}
+.brand-name{font-family:var(--serif); font-weight:600; font-size:1.28rem; letter-spacing:0.01em; color:var(--green-deep);}
+.brand-tag{font-size:0.72rem; color:var(--ink-faint); letter-spacing:0.04em; text-transform:uppercase; margin-top:2px;}
+
+main{padding:40px 0 80px;}
+footer.site{
+  padding:30px 0 40px;
+  text-align:center;
+  color:var(--ink-faint);
+  font-size:0.82rem;
+}
+footer.site a{text-decoration:underline; text-underline-offset:2px;}
+
+.view{display:none;}
+.view.active{display:block; animation: fadeUp 0.4s ease both;}
+@keyframes fadeUp{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+
+/* ---------- hero / catalog ---------- */
+.hero{padding:6px 0 34px; text-align:left;}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:0.76rem; letter-spacing:0.06em; text-transform:uppercase;
+  color:var(--green); font-weight:600; margin-bottom:14px;
+}
+.eyebrow::before{content:''; width:16px; height:1px; background:var(--green);}
+h1.hero-title{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(2rem, 4.4vw, 2.9rem);
+  line-height:1.12;
+  letter-spacing:-0.01em;
+  margin:0 0 14px;
+  color:var(--green-deep);
+  max-width:15ch;
+}
+.hero-sub{
+  font-size:1.05rem;
+  color:var(--ink-soft);
+  max-width:52ch;
+  margin:0;
+}
+
+.pay-badges{display:flex; gap:10px; margin-top:20px;}
+.pay-badge{
+  font-family:var(--mono); font-size:0.76rem; font-weight:600; letter-spacing:0.03em;
+  padding:7px 14px; border-radius:99px; border:1px solid transparent;
+}
+.pay-badge-mpesa{background:#E3EEE6; color:#1F3A2E; border-color:#BFDBC9;}
+.pay-badge-emola{background:#F6E9D4; color:#6B4A1E; border-color:#E4CFA0;}
+
+.cards{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:36px;}
+@media (max-width:680px){.cards{grid-template-columns:1fr;}}
+
+.card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:26px 24px 24px;
+  box-shadow:var(--shadow);
+  display:flex; flex-direction:column; gap:14px;
+  transition:transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  cursor:pointer;
+  text-align:left;
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--green), var(--amber));
+  opacity:0; transition:opacity 0.22s ease;
+}
+.card:hover{transform:translateY(-3px); box-shadow:var(--shadow-lift); border-color:var(--green);}
+.card:hover::before{opacity:1;}
+.card:focus-visible{outline:2px solid var(--green); outline-offset:3px;}
+.card-icon{width:44px; height:44px; color:var(--green);}
+.card-topic{
+  font-size:0.72rem; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;
+  color:var(--amber);
+}
+.card-title{font-family:var(--serif); font-size:1.36rem; font-weight:600; color:var(--green-deep); margin:0; line-height:1.22;}
+.card-desc{color:var(--ink-soft); font-size:0.94rem; margin:0; flex:1;}
+.card-foot{display:flex; align-items:center; justify-content:space-between; margin-top:8px; padding-top:14px; border-top:1px dashed var(--line);}
+.card-price{font-family:var(--mono); font-weight:500; font-size:1.1rem; color:var(--ink);}
+.card-price small{font-family:var(--sans); font-size:0.7rem; color:var(--ink-faint); font-weight:400;}
+.card-cta{
+  font-size:0.85rem; font-weight:600; color:var(--green);
+  display:inline-flex; align-items:center; gap:5px;
+}
+.card-cta svg{width:14px; height:14px; transition:transform 0.2s ease;}
+.card:hover .card-cta svg{transform:translateX(3px);}
+
+.trust-row{
+  display:flex; flex-wrap:wrap; gap:22px;
+  margin-top:38px; padding-top:26px; border-top:1px solid var(--line);
+  color:var(--ink-faint); font-size:0.82rem;
+}
+.trust-row div{display:flex; align-items:center; gap:8px;}
+.trust-row svg{width:16px; height:16px; color:var(--green); flex:none;}
+
+/* ---------- generic sub-view chrome ---------- */
+.back-link{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:0.86rem; font-weight:600; color:var(--ink-soft);
+  background:none; border:none; padding:0; margin-bottom:22px;
+}
+.back-link svg{width:15px; height:15px;}
+.back-link:hover{color:var(--green);}
+
+.panel{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:30px 28px;
+}
+@media (max-width:560px){.panel{padding:22px 18px;}}
+
+.stage-head{display:flex; align-items:center; gap:14px; margin-bottom:22px;}
+.stage-icon{
+  width:46px; height:46px; flex:none; border-radius:50%;
+  background:var(--green-pale); color:var(--green);
+  display:flex; align-items:center; justify-content:center;
+}
+.stage-icon svg{width:22px; height:22px;}
+.stage-head h2{font-family:var(--serif); font-size:1.5rem; font-weight:600; margin:0; color:var(--green-deep);}
+.stage-head p{margin:2px 0 0; color:var(--ink-faint); font-size:0.88rem;}
+
+.progress-track{
+  display:flex; gap:6px; margin-bottom:28px;
+}
+.progress-seg{height:4px; flex:1; background:var(--line); border-radius:99px; overflow:hidden;}
+.progress-seg span{display:block; height:100%; width:0%; background:var(--green); transition:width 0.4s ease;}
+.progress-seg.done span{width:100%;}
+.progress-seg.active span{width:100%; animation:growbar 0.5s ease;}
+@keyframes growbar{from{width:0%;} to{width:100%;}}
+
+/* ---------- assessment form ---------- */
+.q-block{margin-bottom:26px;}
+.q-block:last-of-type{margin-bottom:6px;}
+.q-label{
+  display:block; font-weight:600; font-size:0.98rem; color:var(--ink);
+  margin-bottom:12px; line-height:1.4;
+}
+.q-optional{font-weight:400; color:var(--ink-faint); font-size:0.82rem;}
+
+.opt-grid{display:flex; flex-wrap:wrap; gap:9px;}
+.opt-btn{
+  border:1.5px solid var(--line);
+  background:var(--bg);
+  color:var(--ink-soft);
+  padding:10px 16px;
+  border-radius:99px;
+  font-size:0.88rem;
+  font-weight:500;
+  transition:all 0.15s ease;
+}
+.opt-btn:hover{border-color:var(--green); color:var(--green-deep);}
+.opt-btn.selected{background:var(--green); border-color:var(--green); color:#fff;}
+.opt-btn:focus-visible{outline:2px solid var(--green); outline-offset:2px;}
+
+input[type="number"], textarea, input[type="text"]{
+  width:100%;
+  font-family:var(--sans);
+  font-size:0.95rem;
+  padding:12px 14px;
+  border:1.5px solid var(--line);
+  border-radius:var(--radius-sm);
+  background:var(--bg);
+  color:var(--ink);
+  resize:vertical;
+}
+input[type="number"]:focus, textarea:focus, input[type="text"]:focus{
+  outline:none; border-color:var(--green); background:var(--paper);
+  box-shadow:0 0 0 3px var(--green-pale);
+}
+textarea::placeholder, input::placeholder{color:var(--ink-faint);}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-weight:600; font-size:0.96rem;
+  padding:14px 24px;
+  border-radius:99px;
+  border:none;
+  transition:all 0.18s ease;
+  width:100%;
+}
+.btn-primary{background:var(--green); color:#fff;}
+.btn-primary:hover{background:var(--green-deep); transform:translateY(-1px);}
+.btn-primary:active{transform:translateY(0);}
+.btn-primary:disabled{background:var(--line); color:var(--ink-faint); cursor:not-allowed; transform:none;}
+.btn-ghost{background:transparent; color:var(--green); border:1.5px solid var(--green);}
+.btn-ghost:hover{background:var(--green-pale);}
+.btn svg{width:16px; height:16px;}
+
+.field-error{color:var(--red); font-size:0.82rem; margin-top:8px; display:none;}
+.field-error.show{display:block;}
+
+/* ---------- payment view ---------- */
+.pay-summary{
+  display:flex; align-items:center; justify-content:space-between;
+  background:var(--green-pale);
+  border-radius:var(--radius-sm);
+  padding:16px 18px;
+  margin-bottom:16px;
+}
+.pay-summary-title{font-weight:600; color:var(--green-deep); font-size:0.94rem;}
+.pay-summary-price{font-family:var(--mono); font-weight:600; font-size:1.3rem; color:var(--green-deep);}
+
+.pay-operators{
+  display:flex; gap:8px; margin-bottom:24px;
+}
+.pay-operators span{
+  flex:1; text-align:center;
+  font-family:var(--mono); font-size:0.78rem; font-weight:600; letter-spacing:0.02em;
+  padding:9px 10px; border-radius:var(--radius-sm);
+  border:1.5px dashed var(--line); color:var(--ink-faint);
+}
+
+.steps-list{list-style:none; margin:0 0 26px; padding:0; counter-reset:step;}
+.steps-list li{
+  counter-increment:step;
+  display:flex; gap:14px;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+.steps-list li:last-child{border-bottom:none;}
+.step-num{
+  flex:none; width:28px; height:28px; border-radius:50%;
+  background:var(--amber-pale); color:var(--amber);
+  font-family:var(--mono); font-weight:600; font-size:0.85rem;
+  display:flex; align-items:center; justify-content:center;
+}
+.step-num::before{content:counter(step);}
+.step-body strong{display:block; font-size:0.92rem; color:var(--ink); margin-bottom:2px;}
+.step-body span{font-size:0.86rem; color:var(--ink-soft);}
+.step-body .num-copy{
+  font-family:var(--mono); font-weight:600; color:var(--green-deep);
+  background:var(--bg-soft); padding:2px 8px; border-radius:6px; display:inline-block; margin-top:4px;
+  letter-spacing:0.02em; cursor:pointer; border:1px dashed var(--line);
+}
+.step-body .num-copy:hover{border-color:var(--green);}
+
+.paste-area label{display:block; font-weight:600; font-size:0.92rem; margin-bottom:8px; color:var(--ink);}
+.paste-area textarea{min-height:110px; font-family:var(--mono); font-size:0.86rem;}
+.paste-hint{font-size:0.8rem; color:var(--ink-faint); margin-top:8px;}
+
+/* ---------- botanical receipt (signature element) ---------- */
+.receipt-stage{display:flex; flex-direction:column; align-items:center; text-align:center; padding:10px 0 4px;}
+.receipt-jar{width:132px; height:150px; margin-bottom:6px;}
+.receipt-status{
+  font-family:var(--serif); font-weight:600; font-size:1.5rem;
+  margin:6px 0 4px; color:var(--ink);
+}
+.receipt-status.ok{color:var(--green-deep);}
+.receipt-status.no{color:var(--red);}
+.receipt-detail{color:var(--ink-soft); font-size:0.94rem; max-width:42ch; margin:0 auto 22px;}
+
+.receipt-meta{
+  width:100%;
+  background:var(--bg-soft);
+  border:1px dashed var(--line);
+  border-radius:var(--radius-sm);
+  padding:14px 16px;
+  margin-bottom:22px;
+  font-family:var(--mono);
+  font-size:0.8rem;
+  color:var(--ink-soft);
+  text-align:left;
+}
+.receipt-meta div{display:flex; justify-content:space-between; padding:3px 0;}
+.receipt-meta b{color:var(--ink); font-weight:600;}
+
+/* ---------- delivered guide view ---------- */
+.guide-header{
+  background:linear-gradient(180deg, var(--green-pale), transparent);
+  border-radius:var(--radius);
+  padding:30px 28px 22px;
+  margin-bottom:2px;
+}
+.guide-badge{
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--green); color:#fff;
+  font-size:0.74rem; font-weight:600; letter-spacing:0.03em; text-transform:uppercase;
+  padding:5px 12px; border-radius:99px; margin-bottom:14px;
+}
+.guide-badge svg{width:12px; height:12px;}
+.guide-header h2{font-family:var(--serif); font-size:1.9rem; font-weight:600; color:var(--green-deep); margin:0 0 6px; line-height:1.2;}
+.guide-header p{color:var(--ink-soft); margin:0; font-size:1rem;}
+
+.guide-actions{display:flex; gap:10px; margin:20px 0 0; flex-wrap:wrap;}
+.guide-actions .btn{width:auto; padding:11px 20px; font-size:0.88rem;}
+
+.guide-body{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:34px 34px 8px;
+  margin-top:22px;
+}
+@media (max-width:600px){.guide-body{padding:22px 18px 8px;}}
+.guide-content h1{display:none;}
+.guide-content h2{font-family:var(--serif); color:var(--green-deep); font-size:1.5rem; margin:34px 0 6px; border-top:1px solid var(--line); padding-top:26px;}
+.guide-content h2:first-child{border-top:none; padding-top:0; margin-top:0;}
+.guide-content h3{font-family:var(--serif); font-weight:500; font-style:italic; color:var(--ink-soft); font-size:1.05rem; margin:0 0 22px;}
+.guide-content h3:not(:first-child):not(:nth-child(2)){margin-top:26px;}
+.guide-content p{margin:0 0 14px; color:var(--ink);}
+.guide-content strong{color:var(--green-deep); font-weight:600;}
+.guide-content ul, .guide-content ol{margin:0 0 16px; padding-left:22px;}
+.guide-content li{margin-bottom:7px;}
+.guide-content table{width:100%; border-collapse:collapse; margin:16px 0 22px; font-size:0.9rem;}
+.guide-content th, .guide-content td{border:1px solid var(--line); padding:9px 12px; text-align:left;}
+.guide-content th{background:var(--bg-soft); font-weight:600;}
+.guide-content hr{border:none; border-top:1px solid var(--line); margin:26px 0;}
+.guide-content em{color:var(--ink-soft);}
+
+.disclaimer-box{
+  background:var(--amber-pale);
+  border:1px solid #E4CFA0;
+  border-radius:var(--radius-sm);
+  padding:18px 20px;
+  margin:30px 0 26px;
+  font-size:0.88rem;
+  color:#6B4A1E;
+  line-height:1.55;
+}
+.disclaimer-box strong{color:#5A3D14;}
+
+/* ---------- toast / copy feedback ---------- */
+.toast{
+  position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--green-deep); color:#fff;
+  padding:11px 20px; border-radius:99px; font-size:0.86rem; font-weight:500;
+  opacity:0; pointer-events:none; transition:all 0.25s ease;
+  box-shadow:0 8px 24px rgba(0,0,0,0.18);
+  z-index:100;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+/* ---------- loading ---------- */
+.loading-inline{display:flex; align-items:center; gap:10px; color:var(--ink-soft); font-size:0.9rem; padding:20px 0;}
+.spinner{width:18px; height:18px; border-radius:50%; border:2.5px solid var(--line); border-top-color:var(--green); animation:spin 0.7s linear infinite; flex:none;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.skeleton{background:linear-gradient(90deg, var(--bg-soft) 25%, var(--line) 37%, var(--bg-soft) 63%); background-size:400% 100%; animation:shimmer 1.4s ease infinite; border-radius:8px;}
+@keyframes shimmer{0%{background-position:100% 0;} 100%{background-position:0 0;}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#E3EEE6" stroke="#2D6A4F" stroke-width="1.2"/>
+        <path d="M20 30C20 30 12 25.5 12 18.5C12 14.9 14.7 12 18.1 12C19.6 12 20 13 20 13C20 13 20.4 12 21.9 12C25.3 12 28 14.9 28 18.5C28 25.5 20 30 20 30Z" fill="#2D6A4F"/>
+        <path d="M20 13V22" stroke="#E3EEE6" stroke-width="1.1" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">ADINPHARMA</span>
+        <span class="brand-tag">Cuidados naturais</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== VIEW 1: CATALOGO ===================== -->
+  <section id="view-catalog" class="view active">
+    <div class="hero">
+      <span class="eyebrow">Bem-vindo</span>
+      <h1 class="hero-title">Diga-nos o que sente. Nos mostramos-lhe o caminho.</h1>
+      <p class="hero-sub">Escolha o guia certo para si.</p>
+
+    <div class="cards" id="catalog-cards">
+      <!-- preenchido via JS -->
+    </div>
+
+    <div class="trust-row">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/></svg> Sem necessidade de conta</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3v4M8 3v4M2 11h20"/></svg> Pagamento M-Pesa / e-Mola</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Entrega imediata apos confirmacao</div>
+    </div>
+  </section>
+
+  <!-- ===================== VIEW 2: AVALIACAO ===================== -->
+  <section id="view-assess" class="view">
+    <button class="back-link" data-go="catalog" aria-label="Voltar ao catalogo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg> Voltar
+    </button>
+
+    <div class="panel">
+      <div class="progress-track">
+        <div class="progress-seg active"><span></span></div>
+        <div class="progress-seg"><span></span></div>
+        <div class="progress-seg"><span></span></div>
+      </div>
+
+      <div class="stage-head">
+        <div class="stage-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+        </div>
+        <div>
+          <h2 id="assess-title">Vamos entender a sua situacao</h2>
+          <p id="assess-sub">Respostas breves ajudam a personalizar a introducao do seu guia</p>
+        </div>
+      </div>
+
+      <form id="assess-form">
+        <div id="assess-questions"><!-- perguntas dinamicas --></div>
+        <button type="submit" class="btn btn-primary">
+          Continuar para pagamento
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== VIEW 3: PAGAMENTO ===================== -->
+  <section id="view-pay" class="view">
+    <button class="back-link" data-go="assess" aria-label="Voltar as perguntas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg> Voltar
+    </button>
+
+    <div class="panel">
+      <div class="progress-track">
+        <div class="progress-seg done"><span></span></div>
+        <div class="progress-seg active"><span></span></div>
+        <div class="progress-seg"><span></span></div>
+      </div>
+
+      <div class="stage-head">
+        <div class="stage-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3v4M8 3v4M2 11h20"/></svg>
+        </div>
+        <div>
+          <h2>Confirmar pagamento</h2>
+          <p>Pague por M-Pesa ou e-Mola e cole a mensagem de confirmacao</p>
+        </div>
+      </div>
+
+      <div class="pay-summary">
+        <span class="pay-summary-title" id="pay-title">—</span>
+        <span class="pay-summary-price" id="pay-price">—</span>
+      </div>
+      <div class="pay-operators">
+        <span>M-Pesa aceite</span>
+        <span>e-Mola aceite</span>
+      </div>
+
+      <ol class="steps-list">
+        <li>
+          <span class="step-num"></span>
+          <div class="step-body">
+            <strong>Abra o M-Pesa ou e-Mola no seu telemovel</strong>
+            <span>Escolha a opcao de enviar dinheiro / transferir</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num"></span>
+          <div class="step-body">
+            <strong>Envie o valor exacto para o numero da ADINPHARMA</strong>
+            <span class="num-copy" id="receb-numero" title="Toque para copiar">840777366</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num"></span>
+          <div class="step-body">
+            <strong>Copie a mensagem SMS de confirmacao que recebeu</strong>
+            <span>A mensagem completa que a operadora envia a confirmar a transferencia</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num"></span>
+          <div class="step-body">
+            <strong>Cole a mensagem abaixo</strong>
+            <span>O sistema verifica automaticamente o valor e o numero</span>
+          </div>
+        </li>
+      </ol>
+
+      <div class="paste-area">
+        <label for="comprovativo">Mensagem de confirmacao</label>
+        <textarea id="comprovativo" placeholder="Ex: Confirmado. CJ7X8Y9Z1A confirmado o pagamento de 192.00MT de Joao Machava para ADINPHARMA em 01/07/2026 as 14:32..."></textarea>
+        <p class="field-error" id="pay-error"></p>
+        <p class="paste-hint">Cole a mensagem exactamente como recebeu, sem alterar nada.</p>
+      </div>
+
+      <button class="btn btn-primary" id="btn-verificar" style="margin-top:18px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+        Verificar pagamento e liberar guia
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================== VIEW 4: RESULTADO (recibo botanico) ===================== -->
+  <section id="view-result" class="view">
+    <div class="panel">
+      <div class="progress-track">
+        <div class="progress-seg done"><span></span></div>
+        <div class="progress-seg done"><span></span></div>
+        <div class="progress-seg active"><span></span></div>
+      </div>
+
+      <div class="receipt-stage" id="receipt-stage">
+        <!-- preenchido via JS: jarra SVG + estado -->
+      </div>
+
+      <div class="receipt-meta" id="receipt-meta" style="display:none;"></div>
+
+      <div id="result-actions"></div>
+    </div>
+  </section>
+
+  <!-- ===================== VIEW 5: GUIA ENTREGUE ===================== -->
+  <section id="view-guide" class="view">
+    <div class="guide-header">
+      <span class="guide-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+        Pagamento confirmado
+      </span>
+      <h2 id="guide-title">—</h2>
+      <p id="guide-subtitle">—</p>
+      <div class="guide-actions">
+        <button class="btn btn-primary" id="btn-print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg> Guardar / Imprimir</button>
+        <button class="btn btn-ghost" data-go="catalog">Ver outro guia</button>
+      </div>
+    </div>
+
+    <div class="guide-body">
+      <div class="guide-content" id="guide-content"><!-- markdown renderizado --></div>
+      <div class="disclaimer-box" id="guide-disclaimer"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    ADINPHARMA — guias naturais de cuidados de saude, com fins educacionais e informativos.<br>
+    <a href="/admin.html">Acesso administrativo</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------------------------------------------------------------------
+  // Estado global simples da aplicacao
+  // ---------------------------------------------------------------------
+  const state = {
+    produtos: [],
+    produtoActual: null,
+    respostas: {},
+    encomendaId: null,
+  };
+
+  const NUMERO_RECEBIMENTO_FALLBACK = "840777366";
+
+  // ---------------------------------------------------------------------
+  // Utilidades de DOM
+  // ---------------------------------------------------------------------
+  function $(sel, root){ return (root||document).querySelector(sel); }
+  function $all(sel, root){ return Array.from((root||document).querySelectorAll(sel)); }
+
+  function showView(id){
+    $all(".view").forEach(v => v.classList.remove("active"));
+    const target = document.getElementById("view-" + id);
+    if(target){ target.classList.add("active"); window.scrollTo({top:0, behavior:"smooth"}); }
+  }
+
+  function toast(msg){
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(()=> t.classList.remove("show"), 2200);
+  }
+
+  $all("[data-go]").forEach(btn=>{
+    btn.addEventListener("click", ()=> showView(btn.getAttribute("data-go")));
+  });
+
+  // ---------------------------------------------------------------------
+  // Icones por topico (SVG inline, sem simbologia medica de hospital)
+  // ---------------------------------------------------------------------
+  const ICONS = {
+    leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3C8 5 4 9 4 14a8 8 0 0016 0c0-5-4-9-8-11z"/><path d="M12 21V9"/></svg>',
+    sprout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22V13"/><path d="M12 13C12 13 6 12 6 6C6 6 12 6 12 13Z"/><path d="M12 13C12 13 18 12 18 6C18 6 12 6 12 13Z"/></svg>',
+  };
+
+  // ---------------------------------------------------------------------
+  // Carregar catalogo
+  // ---------------------------------------------------------------------
+  async function carregarCatalogo(){
+    const grid = $("#catalog-cards");
+    grid.innerHTML = Array.from({length:2}).map(()=>`
+      <div class="card" style="cursor:default;">
+        <div class="skeleton" style="width:44px;height:44px;border-radius:10px;"></div>
+        <div class="skeleton" style="width:60%;height:12px;"></div>
+        <div class="skeleton" style="width:85%;height:22px;"></div>
+        <div class="skeleton" style="width:100%;height:50px;"></div>
+      </div>
+    `).join("");
+
+    try{
+      const res = await fetch("/api/produtos");
+      if(!res.ok) throw new Error("Falha ao carregar");
+      const produtos = await res.json();
+      state.produtos = produtos;
+      renderCatalogo(produtos);
+    }catch(err){
+      grid.innerHTML = `<div class="panel" style="grid-column:1/-1;">
+        <p style="margin:0;color:var(--red);font-weight:600;">Nao foi possivel carregar os guias agora.</p>
+        <p style="margin:8px 0 0;color:var(--ink-soft);font-size:0.9rem;">Verifique a sua ligacao a internet e tente novamente.</p>
+        <button class="btn btn-ghost" style="width:auto;margin-top:14px;" onclick="location.reload()">Tentar novamente</button>
+      </div>`;
+    }
+  }
+
+  function renderCatalogo(produtos){
+    const grid = $("#catalog-cards");
+    if(!produtos.length){
+      grid.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;">
+        <p style="margin:0;color:var(--ink-soft);">Ainda nao ha guias disponiveis. Volte em breve.</p>
+      </div>`;
+      return;
+    }
+    grid.innerHTML = produtos.map(p => `
+      <button class="card" data-slug="${p.slug}">
+        <div class="card-icon">${ICONS[p.icone] || ICONS.leaf}</div>
+        <span class="card-topic">${escapeHtml(p.topico)}</span>
+        <h3 class="card-title">${escapeHtml(p.titulo)}</h3>
+        <p class="card-desc">${escapeHtml(p.descricaoCurta)}</p>
+        <div class="card-foot">
+          <span class="card-price">${p.precoMT}MT <small>pagamento unico</small></span>
+          <span class="card-cta">Comecar
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </button>
+    `).join("");
+
+    $all(".card[data-slug]").forEach(card=>{
+      card.addEventListener("click", ()=> abrirAvaliacao(card.getAttribute("data-slug")));
+    });
+  }
+
+  function escapeHtml(str){
+    const d = document.createElement("div");
+    d.textContent = str == null ? "" : String(str);
+    return d.innerHTML;
+  }
+
+  // ---------------------------------------------------------------------
+  // Vista de avaliacao (perguntas dinamicas)
+  // ---------------------------------------------------------------------
+  async function abrirAvaliacao(slug){
+    showView("assess");
+    const container = $("#assess-questions");
+    container.innerHTML = `<div class="loading-inline"><span class="spinner"></span> A preparar as perguntas...</div>`;
+
+    try{
+      const res = await fetch("/api/produtos/" + encodeURIComponent(slug));
+      if(!res.ok) throw new Error("nao encontrado");
+      const produto = await res.json();
+      state.produtoActual = produto;
+      state.respostas = {};
+
+      $("#assess-title").textContent = "Sobre " + produto.titulo.toLowerCase();
+      $("#assess-sub").textContent = produto.subtitulo;
+
+      renderPerguntas(produto.perguntasAvaliacao || []);
+    }catch(err){
+      container.innerHTML = `<p style="color:var(--red);">Nao foi possivel carregar as perguntas para este guia. <button class="back-link" data-go="catalog" style="display:inline;margin:0;">Voltar ao catalogo</button></p>`;
+    }
+  }
+
+  function renderPerguntas(perguntas){
+    const container = $("#assess-questions");
+    if(!perguntas.length){
+      container.innerHTML = `<p style="color:var(--ink-soft);">Sem perguntas adicionais para este guia — pode avancar directamente.</p>`;
+      return;
+    }
+    container.innerHTML = perguntas.map((q, idx)=>{
+      if(q.tipo === "idade"){
+        return `<div class="q-block" data-qid="${q.id}" data-tipo="idade">
+          <label class="q-label" for="q-${q.id}">${escapeHtml(q.pergunta)}</label>
+          <input type="number" id="q-${q.id}" min="16" max="100" placeholder="Ex: 45" inputmode="numeric" />
+        </div>`;
+      }
+      if(q.tipo === "texto"){
+        return `<div class="q-block" data-qid="${q.id}" data-tipo="texto">
+          <label class="q-label" for="q-${q.id}">${escapeHtml(q.pergunta)} <span class="q-optional">(opcional)</span></label>
+          <textarea id="q-${q.id}" rows="3" placeholder="Escreva livremente, com as suas palavras..."></textarea>
+        </div>`;
+      }
+      if(q.tipo === "multipla"){
+        return `<div class="q-block" data-qid="${q.id}" data-tipo="multipla">
+          <label class="q-label">${escapeHtml(q.pergunta)}</label>
+          <div class="opt-grid" role="group">
+            ${(q.opcoes||[]).map(op => `<button type="button" class="opt-btn" data-value="${escapeHtml(op)}">${escapeHtml(op)}</button>`).join("")}
+          </div>
+        </div>`;
+      }
+      // 'unica' (default)
+      return `<div class="q-block" data-qid="${q.id}" data-tipo="unica">
+        <label class="q-label">${escapeHtml(q.pergunta)}</label>
+        <div class="opt-grid" role="radiogroup">
+          ${(q.opcoes||[]).map(op => `<button type="button" class="opt-btn" data-value="${escapeHtml(op)}">${escapeHtml(op)}</button>`).join("")}
+        </div>
+      </div>`;
+    }).join("");
+
+    // interaccao dos botoes de opcao
+    $all(".q-block[data-tipo='unica'] .opt-btn", container).forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const block = btn.closest(".q-block");
+        $all(".opt-btn", block).forEach(b=>b.classList.remove("selected"));
+        btn.classList.add("selected");
+      });
+    });
+    $all(".q-block[data-tipo='multipla'] .opt-btn", container).forEach(btn=>{
+      btn.addEventListener("click", ()=> btn.classList.toggle("selected"));
+    });
+  }
+
+  $("#assess-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    const blocks = $all(".q-block", $("#assess-questions"));
+    const respostas = [];
+    let idade = null;
+    let notaLivre = "";
+
+    blocks.forEach(block=>{
+      const id = block.getAttribute("data-qid");
+      const tipo = block.getAttribute("data-tipo");
+      if(tipo === "idade"){
+        const val = $("input", block).value;
+        if(val) idade = parseInt(val, 10);
+      }else if(tipo === "texto"){
+        notaLivre = $("textarea", block).value.trim();
+      }else if(tipo === "unica"){
+        const sel = $(".opt-btn.selected", block);
+        if(sel) respostas.push({ perguntaId:id, resposta: sel.getAttribute("data-value") });
+      }else if(tipo === "multipla"){
+        const sels = $all(".opt-btn.selected", block).map(b=>b.getAttribute("data-value"));
+        if(sels.length) respostas.push({ perguntaId:id, resposta: sels });
+      }
+    });
+
+    state.respostas = { idade, respostas, notaLivre };
+    abrirPagamento();
+  });
+
+  // ---------------------------------------------------------------------
+  // Vista de pagamento
+  // ---------------------------------------------------------------------
+  function abrirPagamento(){
+    const p = state.produtoActual;
+    if(!p) return;
+    $("#pay-title").textContent = p.titulo;
+    $("#pay-price").textContent = p.precoMT + "MT";
+    $("#comprovativo").value = "";
+    $("#pay-error").classList.remove("show");
+    $("#pay-error").textContent = "";
+    showView("pay");
+  }
+
+  $("#receb-numero").addEventListener("click", function(){
+    const numero = this.textContent.trim();
+    if(navigator.clipboard){
+      navigator.clipboard.writeText(numero).then(()=> toast("Numero copiado: " + numero));
+    }
+  });
+
+  $("#btn-verificar").addEventListener("click", async function(){
+    const texto = $("#comprovativo").value.trim();
+    const errorEl = $("#pay-error");
+    errorEl.classList.remove("show");
+
+    if(texto.length < 10){
+      errorEl.textContent = "Cole a mensagem de confirmacao completa antes de continuar.";
+      errorEl.classList.add("show");
+      return;
+    }
+
+    const btn = this;
+    const originalHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner" style="border-top-color:#fff;border-color:rgba(255,255,255,0.35);"></span> A verificar...';
+
+    try{
+      const res = await fetch("/api/encomendas", {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({
+          produtoSlug: state.produtoActual.slug,
+          avaliacao: state.respostas,
+          comprovativoTexto: texto,
+        }),
+      });
+      const data = await res.json();
+      state.encomendaId = data.encomendaId || null;
+
+      if(data.aprovado){
+        mostrarResultado(true, null, data.guia);
+      }else{
+        mostrarResultado(false, data.motivo || "O pagamento nao pode ser confirmado.", null, data.estado);
+      }
+    }catch(err){
+      mostrarResultado(false, "Ocorreu um erro de ligacao. Verifique a internet e tente novamente.", null, "erro");
+    }finally{
+      btn.disabled = false;
+      btn.innerHTML = originalHtml;
+    }
+  });
+
+  // ---------------------------------------------------------------------
+  // Recibo botanico — elemento de assinatura visual
+  // ---------------------------------------------------------------------
+  function jarraSVG(aprovado){
+    const corTampa = aprovado ? "#2D6A4F" : "#A6432E";
+    const corConteudo = aprovado ? "#8FC7A6" : "#E3B7A8";
+    const corCarimbo = aprovado ? "#2D6A4F" : "#A6432E";
+    return `
+    <svg viewBox="0 0 132 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="30" y="10" width="72" height="16" rx="3" fill="${corTampa}"/>
+      <rect x="38" y="4" width="56" height="10" rx="3" fill="${corTampa}" opacity="0.85"/>
+      <path d="M24 26h84l-8 104a10 10 0 01-10 9H42a10 10 0 01-10-9L24 26z" fill="#FFFFFF" stroke="#DEDACD" stroke-width="1.5"/>
+      <path d="M30 62h72l-6 68a7 7 0 01-7 6H43a7 7 0 01-7-6l-6-68z" fill="${corConteudo}" opacity="0.55"/>
+      <circle cx="66" cy="88" r="22" fill="none" stroke="${corCarimbo}" stroke-width="2" opacity="0.9" transform="rotate(-8 66 88)"/>
+      ${aprovado
+        ? `<path d="M56 88l7 7 14-15" stroke="${corCarimbo}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-8 66 88)"/>`
+        : `<path d="M58 80l16 16M74 80l-16 16" stroke="${corCarimbo}" stroke-width="3" stroke-linecap="round" transform="rotate(-8 66 88)"/>`
+      }
+      <rect x="40" y="44" width="52" height="14" rx="2" fill="#F7F5EF" stroke="#DEDACD" stroke-width="1"/>
+    </svg>`;
+  }
+
+  function mostrarResultado(aprovado, motivo, guia, estado){
+    const stage = $("#receipt-stage");
+    const meta = $("#receipt-meta");
+    const actions = $("#result-actions");
+
+    stage.innerHTML = `
+      <div class="receipt-jar">${jarraSVG(aprovado)}</div>
+      <h2 class="receipt-status ${aprovado ? "ok" : "no"}">${aprovado ? "Pagamento confirmado" : "Ainda nao foi possivel confirmar"}</h2>
+      <p class="receipt-detail">${escapeHtml(aprovado
+        ? "O seu comprovativo foi validado com sucesso. O seu guia esta pronto."
+        : (motivo || "Nao foi possivel validar o comprovativo enviado."))}</p>
+    `;
+
+    if(!aprovado){
+      meta.style.display = "block";
+      meta.innerHTML = `
+        <div><span>Guia</span><b>${escapeHtml(state.produtoActual ? state.produtoActual.titulo : "—")}</b></div>
+        <div><span>Valor esperado</span><b>${state.produtoActual ? state.produtoActual.precoMT + "MT" : "—"}</b></div>
+        <div><span>Numero oficial</span><b>${NUMERO_RECEBIMENTO_FALLBACK}</b></div>
+      `;
+      actions.innerHTML = `
+        <button class="btn btn-primary" id="btn-tentar-de-novo">Corrigir e tentar novamente</button>
+        <button class="btn btn-ghost" data-go="catalog" style="margin-top:10px;">Voltar ao catalogo</button>
+      `;
+      showView("result");
+      $("#btn-tentar-de-novo").addEventListener("click", ()=> showView("pay"));
+      // religa os botoes data-go injectados agora
+      $all("[data-go]", actions).forEach(btn=> btn.addEventListener("click", ()=> showView(btn.getAttribute("data-go"))));
+      return;
+    }
+
+    meta.style.display = "none";
+    actions.innerHTML = "";
+    showView("result");
+
+    // depois de mostrar o carimbo de aprovacao por um instante, avanca para o guia
+    setTimeout(()=> entregarGuia(guia), 1100);
+  }
+
+  // ---------------------------------------------------------------------
+  // Entrega do guia (renderizacao de markdown simples, sem dependencias)
+  // ---------------------------------------------------------------------
+  function markdownParaHtml(md){
+    if(!md) return "";
+    let html = escapeHtml(md);
+
+    // tabelas markdown simples
+    html = html.replace(/((?:^\|.*\|$\n?)+)/gm, function(tableBlock){
+      const rows = tableBlock.trim().split("\n").filter(Boolean);
+      if(rows.length < 2) return tableBlock;
+      const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c=>c.trim());
+      const header = cells(rows[0]);
+      const bodyRows = rows.slice(2); // salta a linha separadora ---
+      let out = "<table><thead><tr>" + header.map(h=>`<th>${h}</th>`).join("") + "</tr></thead><tbody>";
+      bodyRows.forEach(r=>{
+        out += "<tr>" + cells(r).map(c=>`<td>${c}</td>`).join("") + "</tr>";
+      });
+      out += "</tbody></table>";
+      return out;
+    });
+
+    html = html
+      .replace(/^### (.*)$/gm, "<h3>$1</h3>")
+      .replace(/^## (.*)$/gm, "<h2>$1</h2>")
+      .replace(/^# (.*)$/gm, "<h1>$1</h1>")
+      .replace(/^---$/gm, "<hr>")
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*(.+?)\*/g, "<em>$1</em>");
+
+    // listas
+    html = html.replace(/((?:^- .*$\n?)+)/gm, block=>{
+      const items = block.trim().split("\n").map(l => l.replace(/^- /,"").trim());
+      return "<ul>" + items.map(i=>`<li>${i}</li>`).join("") + "</ul>";
+    });
+
+    // paragrafos: linhas soltas que nao sao já tags de bloco
+    html = html.split("\n\n").map(block=>{
+      const trimmed = block.trim();
+      if(!trimmed) return "";
+      if(/^<(h1|h2|h3|ul|table|hr)/.test(trimmed)) return trimmed;
+      return "<p>" + trimmed.replace(/\n/g, " ") + "</p>";
+    }).join("\n");
+
+    return html;
+  }
+
+  function entregarGuia(guia){
+    if(!guia){ showView("catalog"); return; }
+    $("#guide-title").textContent = guia.titulo;
+    $("#guide-subtitle").textContent = guia.subtitulo || "";
+    $("#guide-content").innerHTML = markdownParaHtml(guia.conteudoMarkdown);
+    $("#guide-disclaimer").innerHTML = "<strong>Nota importante:</strong> " + escapeHtml(guia.disclaimer || "");
+    showView("guide");
+  }
+
+  $("#btn-print").addEventListener("click", ()=> window.print());
+
+  // ---------------------------------------------------------------------
+  // Recuperar guia se ja houver uma encomenda aprovada nesta sessao
+  // (permite reabrir sem perder o guia caso feche a pagina por engano)
+  // ---------------------------------------------------------------------
+  const encomendaGuardada = sessionStorage.getItem("adinpharma_encomenda");
+  if(encomendaGuardada){
+    fetch("/api/encomendas/" + encomendaGuardada)
+      .then(r => r.ok ? r.json() : null)
+      .then(data => { if(data && data.aprovado) entregarGuia(data.guia); })
+      .catch(()=>{});
+  }
+
+  const _origMostrarResultado = mostrarResultado;
+  // guarda o id da encomenda aprovada para poder recuperar depois
+  document.addEventListener("adinpharma:aprovado", function(e){
+    if(e.detail && e.detail.encomendaId){
+      sessionStorage.setItem("adinpharma_encomenda", e.detail.encomendaId);
+    }
+  });
+
+  // inicia
+  carregarCatalogo();
+})();
+</script>
+</body>
+</html>

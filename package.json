@@ -1,0 +1,21 @@
+{
+  "name": "adinpharma",
+  "version": "1.0.0",
+  "description": "ADINPHARMA - Loja de e-books educacionais sobre saude com pagamento por comprovativo (carteira movel)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "seed": "node scripts/seed.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongoose": "^8.5.0",
+    "dotenv": "^16.4.5",
+    "cors": "^2.8.5"
+  }
+}
